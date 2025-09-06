@@ -1,0 +1,32 @@
+<div class="users-page">
+  <section class="panel">
+    <h3 class="panel-title">Users</h3>
+
+    <div class="users-grid">
+      @for (user of users; track $index) {
+        <article class="user-card">
+          <div class="top">
+            <div class="avatar-ring">
+              <img [src]="user.image" [alt]="user.firstName + ' ' + user.lastName" />
+            </div>
+            <span class="chip"
+              [ngClass]="{
+                'chip--admin': user.role==='admin',
+                'chip--user': user.role==='user',
+                'chip--moderator': user.role==='moderator'
+              }">
+              {{ user.role }}
+            </span>
+          </div>
+
+          <div class="meta">
+            <div class="row"><span class="k">Username</span><span class="v">{{user.firstName}} {{user.lastName}}</span></div>
+            <div class="row"><span class="k">Email</span><a class="v" [href]="'mailto:'+user.email">{{user.email}}</a></div>
+            <div class="row"><span class="k">Phone</span><span class="v">{{user.phone}}</span></div>
+            <div class="row"><span class="k">Birthdate</span><span class="v">{{user.birthDate}}</span></div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+</div>
